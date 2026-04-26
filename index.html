@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The Step Pyramid of Djoser | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --accent: #b4652a;
+            --b2-color: #2c9c6e;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            border-right: 1px solid #e6edf4;
+        }
+        .quiz-section {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9edf2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        h1 i { color: var(--accent); }
+        .subtitle {
+            font-size: 0.75rem;
+            font-style: italic;
+            color: #5b7a9a;
+            margin-bottom: 0.5rem;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            color: #1f5068;
+            text-decoration: none;
+        }
+        .brand-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .para-with-drop {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .para-label {
+            font-weight: 800;
+            background: #eef2f9;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            flex-shrink: 0;
+        }
+        .para-content { flex: 1; }
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 200px;
+            padding: 6px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .drop-slot-passage.filled {
+            background: #e6f4ea;
+            border: 2px solid var(--b2-color);
+            cursor: grab;
+        }
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+        .headings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+            min-height: 70px;
+        }
+        .heading-drag {
+            background: white;
+            border: 2px solid var(--b2-color);
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: grab;
+            white-space: nowrap;
+        }
+        .note-input {
+            display: inline-block;
+            width: 130px;
+            margin: 0 4px;
+        }
+        .note-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            text-align: center;
+        }
+        .note-input input:focus { border-color: var(--accent); outline: none; }
+        .mcq-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 12px 0;
+        }
+        .mcq-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            background: #f7f9fc;
+            padding: 5px 12px;
+            border-radius: 40px;
+            border: 1px solid #e2edf5;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 16px;
+            cursor: pointer;
+        }
+        .btn-submit:disabled { background: #c6aa8b; cursor: not-allowed; }
+        .score-area {
+            background: white;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e2edf5;
+        }
+        #scoreDisplay {
+            background: var(--accent);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            padding: 5px 16px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+        }
+        .explanation-box.show { display: block; }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 6px;
+            font-size: 0.65rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+        }
+        @media (max-width: 950px) {
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; }
+            body { overflow: auto; height: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-pyramid"></i> The Step Pyramid of Djoser</h1>
+            <div class="subtitle">A masterpiece of ancient Egyptian architecture</div>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 7 paragraphs (A-G)</span>
+            </div>
+        </div>
+        <!-- Paragraphs A-G exactly as in original passage -->
+        <div class="para-with-drop"><div class="para-label">A</div><div class="para-content"><span class="drop-slot-passage" data-para="14" id="drop-14"></span><p><strong>A.</strong> The pyramids are the most famous monuments of ancient Egypt and still hold enormous interest for people in the present day. These grand, impressive tributes to the memory of the Egyptian kings have become linked with the country even though other cultures, such as the Chinese and Mayan, also built pyramids. The evolution of the pyramid form has been written and argued about for centuries. However, there is no question that, as far as Egypt is concerned, it began with one monument to one king designed by one brilliant architect: the Step Pyramid of Djoser at Saqqara.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">B</div><div class="para-content"><span class="drop-slot-passage" data-para="15" id="drop-15"></span><p><strong>B.</strong> Djoser was the first king of the Third Dynasty of Egypt and the first to build in stone. Prior to Djoser's reign, tombs were rectangular monuments made of dried clay brick, which covered underground passages where the deceased person was buried. For reasons which remain unclear, Djoser's main official, whose name was Imhotep, conceived of building a taller, more impressive tomb for his king by stacking stone slabs on top of one another, progressively making them smaller, to form the shape now known as the Step Pyramid. Djoser is thought to have reigned for 19 years, but some historians and scholars attribute a much longer time for his rule, owing to the number and size of the monuments he built.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">C</div><div class="para-content"><span class="drop-slot-passage" data-para="16" id="drop-16"></span><p><strong>C.</strong> The Step Pyramid has been thoroughly examined and investigated over the last century, and it is now known that the building process went through many different stages. Historian Marc Van de Mieroop comments on this, writing 'Much experimentation was involved, which is especially clear in the construction of the pyramid in the center of the complex. It had several plans ... before it became the first Step Pyramid in history, piling six levels on top of one another ... The weight of the enormous mass was a challenge for the builders, who placed the stones at an inward incline in order to prevent the monument breaking up.'</p></div></div>
+        <div class="para-with-drop"><div class="para-label">D</div><div class="para-content"><span class="drop-slot-passage" data-para="17" id="drop-17"></span><p><strong>D.</strong> When finally completed, the Step Pyramid rose 62 meters high and was the tallest structure of its time. The complex in which it was built was the size of a city in ancient Egypt and included a temple, courtyards, shrines, and living quarters for the priests. It covered a region of 16 hectares and was surrounded by a wall 10.5 meters high. The wall had 13 false doors cut into it with only one true entrance cut into the south-east corner; the entire wall was then ringed by a trench 750 meters long and 40 meters wide. The false doors and the trench were incorporated into the complex to discourage unwanted visitors. If someone wished to enter, he or she would have needed to know in advance how to find the location of the true opening in the wall. Djoser was so proud of his accomplishment that he broke the tradition of having only his own name on the monument and had Imhotep's name carved on it as well.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">E</div><div class="para-content"><span class="drop-slot-passage" data-para="18" id="drop-18"></span><p><strong>E.</strong> The burial chamber of the tomb, where the king's body was laid to rest, was dug beneath the base of the pyramid, surrounded by a vast maze of long tunnels that had rooms off them to discourage robbers. One of the most mysterious discoveries found inside the pyramid was a large number of stone vessels. Over 40,000 of these vessels, of various forms and shapes, were discovered in storerooms off the pyramid's underground passages. They are inscribed with the names of rulers from the First and Second Dynasties of Egypt and made from different kinds of stone. There is no agreement among scholars and archaeologists on why the vessels were placed in the tomb of Djoser or what they were supposed to represent. The archaeologist Jean-Philippe Lauer, who excavated most of the pyramid and complex, believes they were originally stored and then given a 'proper burial' by Djoser in his pyramid to honour his predecessors. There are other historians, however, who claim the vessels were dumped into the shafts as yet another attempt to prevent grave robbers from getting to the king's burial chamber.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">F</div><div class="para-content"><span class="drop-slot-passage" data-para="19" id="drop-19"></span><p><strong>F.</strong> Unfortunately, all of the precautions and intricate design of the underground network did not prevent ancient robbers from finding a way in. Djoser's grave goods, and even his body, were stolen at some point in the past and all archaeologists found were a small number of his valuables overlooked by the thieves. There was enough left throughout the pyramid and its complex, however, to astonish and amaze the archaeologists who excavated it.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">G</div><div class="para-content"><span class="drop-slot-passage" data-para="20" id="drop-20"></span><p><strong>G.</strong> Egyptologist Miroslav Verner writes, 'Few monuments hold a place in human history as significant as that of the Step Pyramid in Saqqara ... It can be said without exaggeration that this pyramid complex constitutes a milestone in the evolution of monumental stone architecture in Egypt and in the world as a whole.' The Step Pyramid was a revolutionary advance in architecture and became the archetype which all the other great pyramid builders of Egypt would follow.</p></div></div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ----- Answer Keys -----
+    const correctMap = {
+        q14: "iv", q15: "vii", q16: "ii", q17: "v", q18: "i", q19: "viii", q20: "vi",
+        q21: "city", q22: "priests", q23: "trench", q24: "location",
+        mcq1: "B", mcq2: "D"
+    };
+    const allHeadings = [
+        { numeral: "i", text: "i The areas and artefacts within the pyramid itself" },
+        { numeral: "ii", text: "ii A difficult task for those involved" },
+        { numeral: "iii", text: "iii A king who saved his people" },
+        { numeral: "iv", text: "iv A single certainty among other less definite facts" },
+        { numeral: "v", text: "v An overview of the external buildings and areas" },
+        { numeral: "vi", text: "vi A pyramid design that others copied" },
+        { numeral: "vii", text: "vii An idea for changing the design of burial structures" },
+        { numeral: "viii", text: "viii An incredible experience despite the few remains" },
+        { numeral: "ix", text: "ix The answers to some unexpected questions" }
+    ];
+    let user = {
+        q14: "", q15: "", q16: "", q17: "", q18: "", q19: "", q20: "",
+        q21: "", q22: "", q23: "", q24: "",
+        mcq: []
+    };
+    let submitted = false;
+    let dragHeadingNumeral = null;
+
+    function getHeadingText(numeral) {
+        let h = allHeadings.find(hh => hh.numeral === numeral);
+        return h ? h.text : numeral;
+    }
+
+    // Drag & Drop
+    function onDragStart(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) {
+            dragHeadingNumeral = card.getAttribute('data-heading-num');
+            e.dataTransfer.setData("text/plain", dragHeadingNumeral);
+            card.classList.add('dragging');
+            return;
+        }
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot && dropSlot.classList.contains('filled')) {
+            const paraId = dropSlot.getAttribute('data-para');
+            const headingNum = user[`q${paraId}`];
+            if (headingNum) {
+                dragHeadingNumeral = headingNum;
+                e.dataTransfer.setData("text/plain", headingNum);
+                dropSlot.classList.add('dragging');
+            }
+        }
+    }
+    function onDragEnd(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) card.classList.remove('dragging');
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) dropSlot.classList.remove('dragging');
+        dragHeadingNumeral = null;
+    }
+    function onDragOver(e) {
+        e.preventDefault();
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) dropSlot.classList.add('drag-over');
+        if (e.target.closest('#drag-headings-container')) e.preventDefault();
+    }
+    function onDragLeave(e) {
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) dropSlot.classList.remove('drag-over');
+    }
+    function addHeadingCardToList(numeral) {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        if (container.querySelector(`.heading-drag[data-heading-num="${numeral}"]`)) return;
+        const headingData = allHeadings.find(h => h.numeral === numeral);
+        if (!headingData) return;
+        const card = document.createElement('div');
+        card.className = 'heading-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-heading-num', numeral);
+        card.textContent = headingData.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+    function rebuildHeadingsContainer() {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const usedNumerals = [];
+        for (let i = 14; i <= 20; i++) if (user[`q${i}`]) usedNumerals.push(user[`q${i}`]);
+        allHeadings.forEach(h => {
+            if (!usedNumerals.includes(h.numeral)) {
+                const card = document.createElement('div');
+                card.className = 'heading-drag';
+                card.setAttribute('draggable', 'true');
+                card.setAttribute('data-heading-num', h.numeral);
+                card.textContent = h.text;
+                card.addEventListener('dragstart', onDragStart);
+                card.addEventListener('dragend', onDragEnd);
+                container.appendChild(card);
+            }
+        });
+    }
+    function onDrop(e) {
+        e.preventDefault();
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) {
+            dropSlot.classList.remove('drag-over');
+            const newNumeral = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if (!newNumeral) return;
+            const paraId = dropSlot.getAttribute('data-para');
+            const oldNumeral = user[`q${paraId}`];
+            if (oldNumeral === newNumeral) return;
+            if (oldNumeral && oldNumeral !== "") addHeadingCardToList(oldNumeral);
+            const draggedCard = document.querySelector(`.heading-drag[data-heading-num="${newNumeral}"]`);
+            if (draggedCard && draggedCard.parentNode) draggedCard.remove();
+            user[`q${paraId}`] = newNumeral;
+            dropSlot.innerHTML = getHeadingText(newNumeral);
+            dropSlot.classList.add('filled');
+            dropSlot.setAttribute('draggable', 'true');
+            return;
+        }
+        const container = e.target.closest('#drag-headings-container');
+        if (container) {
+            const headingNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if (!headingNum) return;
+            let paraToClear = null;
+            for (let i = 14; i <= 20; i++) if (user[`q${i}`] === headingNum) { paraToClear = i; break; }
+            if (paraToClear) {
+                user[`q${paraToClear}`] = "";
+                const slot = document.getElementById(`drop-${paraToClear}`);
+                if (slot) {
+                    slot.innerHTML = `<strong>${paraToClear}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+                addHeadingCardToList(headingNum);
+            }
+        }
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 14–20 (Matching Headings)</div><div style="margin-bottom:8px; font-size:0.7rem;"><i class="fas fa-hand-pointer"></i> Drag headings onto paragraphs. Drag from a paragraph back to the list to remove.</div><div class="headings-container" id="drag-headings-container"></div></div>`;
+        let notesHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 21–24 (Notes Completion)</div><div style="background:#f0f4fa; padding:12px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;"><i class="fas fa-info-circle"></i> Complete the notes using <strong>ONE WORD ONLY</strong> from the passage.</div>
+        <div style="font-size:0.73rem; line-height:1.7;">
+            The complex that includes the Step Pyramid and its surroundings is considered to be as big as an Egyptian <span class="note-input"><input type="text" id="inp-21" placeholder="21" ${submitted ? 'disabled' : ''} value="${user.q21}"></span> of the past. The area outside the pyramid included accommodation that was occupied by <span class="note-input"><input type="text" id="inp-22" placeholder="22" ${submitted ? 'disabled' : ''} value="${user.q22}"></span> along with many other buildings and features.<br>
+            A wall ran around the outside of the complex and a number of false entrances were built into this. In addition, a long <span class="note-input"><input type="text" id="inp-23" placeholder="23" ${submitted ? 'disabled' : ''} value="${user.q23}"></span> encircled the wall. As a result, any visitors who had not been invited were cleverly prevented from entering the pyramid grounds unless they knew the <span class="note-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span> of the real entrance.
+        </div>
+        <div id="exp-notes" class="explanation-box"></div></div>`;
+        let mcqHtml = `<div class="quiz-card"><div class="section-title">🔍 Questions 25–26 (Multiple Choice)</div><div><p style="font-size:0.75rem; font-weight:500;">Which TWO of the following points does the writer make about King Djoser? Select exactly TWO options.</p>
+        <div class="mcq-group" id="mcq-group">
+            <label class="mcq-option"><input type="checkbox" value="A" ${user.mcq.includes('A') ? 'checked' : ''} ${submitted ? 'disabled' : ''}> A. Initially he had to be persuaded to build in stone rather than clay.</label>
+            <label class="mcq-option"><input type="checkbox" value="B" ${user.mcq.includes('B') ? 'checked' : ''} ${submitted ? 'disabled' : ''}> B. There is disagreement concerning the length of his reign.</label>
+            <label class="mcq-option"><input type="checkbox" value="C" ${user.mcq.includes('C') ? 'checked' : ''} ${submitted ? 'disabled' : ''}> C. He failed to appreciate Imhotep's part in the design of the Step Pyramid.</label>
+            <label class="mcq-option"><input type="checkbox" value="D" ${user.mcq.includes('D') ? 'checked' : ''} ${submitted ? 'disabled' : ''}> D. A few of his possessions were still in his tomb when archaeologists found it.</label>
+            <label class="mcq-option"><input type="checkbox" value="E" ${user.mcq.includes('E') ? 'checked' : ''} ${submitted ? 'disabled' : ''}> E. He criticised the design and construction of other pyramids in Egypt.</label>
+        </div>
+        <div id="exp-mcq" class="explanation-box"></div></div>`;
+        container.innerHTML = headingsHtml + notesHtml + mcqHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        rebuildHeadingsContainer();
+        for (let i = 14; i <= 20; i++) {
+            const slot = document.getElementById(`drop-${i}`);
+            if (slot) {
+                if (user[`q${i}`]) {
+                    slot.innerHTML = getHeadingText(user[`q${i}`]);
+                    slot.classList.add('filled');
+                    slot.setAttribute('draggable', 'true');
+                } else {
+                    slot.innerHTML = `<strong>${i}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+                slot.removeEventListener('dragover', onDragOver);
+                slot.removeEventListener('dragleave', onDragLeave);
+                slot.removeEventListener('drop', onDrop);
+                slot.removeEventListener('dragstart', onDragStart);
+                slot.removeEventListener('dragend', onDragEnd);
+                slot.addEventListener('dragover', onDragOver);
+                slot.addEventListener('dragleave', onDragLeave);
+                slot.addEventListener('drop', onDrop);
+                slot.addEventListener('dragstart', onDragStart);
+                slot.addEventListener('dragend', onDragEnd);
+            }
+        }
+        const headingsContainer = document.getElementById('drag-headings-container');
+        if (headingsContainer) {
+            headingsContainer.addEventListener('dragover', (e) => e.preventDefault());
+            headingsContainer.addEventListener('drop', onDrop);
+        }
+        if (!submitted) {
+            for (let i = 21; i <= 24; i++) {
+                const inp = document.getElementById(`inp-${i}`);
+                if (inp) inp.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim().toLowerCase(); });
+            }
+            const checkboxes = document.querySelectorAll('#mcq-group input');
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    if (!submitted) {
+                        if (e.target.checked) {
+                            if (user.mcq.length >= 2) {
+                                e.target.checked = false;
+                                alert('Please select exactly TWO options.');
+                                return;
+                            }
+                            user.mcq.push(e.target.value);
+                        } else {
+                            user.mcq = user.mcq.filter(v => v !== e.target.value);
+                        }
+                    }
+                });
+            });
+        }
+        document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+    }
+
+    function getHeadingExplanation(q, correct) {
+        const map = {
+            14: "Paragraph A states 'there is no question that it began with one monument' – this single certainty matches heading iv.",
+            15: "Paragraph B: Imhotep's idea to stack stone slabs – a change in burial design → heading vii.",
+            16: "Paragraph C: challenges with weight, incline to prevent breaking → heading ii (difficult task).",
+            17: "Paragraph D: external buildings, wall, trench → heading v (overview of external areas).",
+            18: "Paragraph E: burial chamber and stone vessels → heading i (areas & artefacts inside).",
+            19: "Paragraph F: despite robberies, archaeologists amazed → heading viii (incredible experience).",
+            20: "Paragraph G: became archetype copied by others → heading vi."
+        };
+        return map[q] || `Correct heading is ${correct}.`;
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        // Headings 14-20
+        for (let i = 14; i <= 20; i++) {
+            const userVal = user[`q${i}`] || "";
+            const correctVal = correctMap[`q${i}`];
+            const isCorrect = (userVal === correctVal);
+            if (isCorrect) totalScore++;
+            let slot = document.getElementById(`drop-${i}`);
+            if (slot && !slot.parentElement?.querySelector('.exp-heading')) {
+                let expDiv = document.createElement('div');
+                expDiv.className = 'explanation-box exp-heading';
+                slot.parentElement.appendChild(expDiv);
+            }
+            let expDiv = slot.parentElement.querySelector('.exp-heading');
+            if (expDiv) {
+                expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${userVal || '(none)'} | Correct: ${correctVal}<br>📖 ${getHeadingExplanation(i, correctVal)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        // Notes 21-24
+        let notesExpl = [];
+        for (let i = 21; i <= 24; i++) {
+            let userAns = user[`q${i}`] || "";
+            let correctAns = correctMap[`q${i}`];
+            let isOk = (userAns === correctAns);
+            if (isOk) totalScore++;
+            notesExpl.push(`<p><strong>${i}.</strong> Your: "${userAns || 'blank'}" → ${isOk ? '✓ Correct' : '✗ Wrong (correct: '+correctAns+')'}</p>`);
+            if (i===21) notesExpl.push(`<div class="word-detail">📖 Paragraph D: 'size of a city in ancient Egypt' → city.</div>`);
+            if (i===22) notesExpl.push(`<div class="word-detail">📖 Paragraph D: 'living quarters for the priests' → priests.</div>`);
+            if (i===23) notesExpl.push(`<div class="word-detail">📖 Paragraph D: 'ringed by a trench' → trench.</div>`);
+            if (i===24) notesExpl.push(`<div class="word-detail">📖 Paragraph D: 'know the location of the true opening' → location.</div>`);
+        }
+        const notesBox = document.getElementById('exp-notes');
+        if (notesBox) {
+            notesBox.innerHTML = `<strong>📋 Notes results (21-24)</strong>${notesExpl.join('')}`;
+            notesBox.classList.add('show');
+        }
+        // MCQ 25-26
+        let selected = user.mcq;
+        let correctSet = [correctMap.mcq1, correctMap.mcq2];
+        let mcqCorrectCount = selected.filter(opt => correctSet.includes(opt)).length;
+        let fullyCorrect = (mcqCorrectCount === 2 && selected.length === 2);
+        if (fullyCorrect) totalScore += 2;
+        else if (mcqCorrectCount === 1) totalScore += 1;
+        const mcqBox = document.getElementById('exp-mcq');
+        let mcqMsg = `<strong>🔎 Multiple Choice (25-26)</strong><br>Your selections: ${selected.length ? selected.join(', ') : 'none'} | Correct answers: B and D.<br>`;
+        if (fullyCorrect) mcqMsg += `✅ Fully correct! Para B shows disagreement on reign length (B); Para F mentions 'small number of his valuables overlooked' (D).`;
+        else if (mcqCorrectCount === 1) mcqMsg += `⚠️ Partially correct. Remember: B (reign length debate) and D (possessions found) are both supported.`;
+        else mcqMsg += `❌ Incorrect. B (reign length) and D (few possessions left) are both stated in the passage.`;
+        mcqBox.innerHTML = mcqMsg;
+        mcqBox.classList.add('show');
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        document.querySelectorAll('select, input, .heading-drag, .drop-slot-passage, .mcq-option input').forEach(el => { if (el.id !== 'resetQuizBtn') el.disabled = true; });
+        document.querySelectorAll('.heading-drag').forEach(el => el.setAttribute('draggable', 'false'));
+        const sb = document.getElementById('submitBtn');
+        if (sb) sb.disabled = true;
+    }
+
+    function resetAll() {
+        user = { q14: "", q15: "", q16: "", q17: "", q18: "", q19: "", q20: "", q21: "", q22: "", q23: "", q24: "", mcq: [] };
+        submitted = false;
+        for (let i = 14; i <= 20; i++) {
+            let slot = document.getElementById(`drop-${i}`);
+            if (slot) {
+                slot.innerHTML = `<strong>${i}</strong>`;
+                slot.classList.remove('filled');
+                slot.setAttribute('draggable', 'false');
+                let exp = slot.parentElement?.querySelector('.exp-heading');
+                if (exp) exp.classList.remove('show');
+            }
+        }
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        let notesBox = document.getElementById('exp-notes');
+        if (notesBox) notesBox.classList.remove('show');
+        let mcqBox = document.getElementById('exp-mcq');
+        if (mcqBox) mcqBox.classList.remove('show');
+    }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
